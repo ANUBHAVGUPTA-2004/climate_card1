@@ -1,0 +1,71 @@
+/* Global responsive enhancements for ClimateGard */
+
+:root {
+  --pad: clamp(12px, 2.5vw, 24px);
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+img, video { max-width: 100%; height: auto; }
+
+body { overscroll-behavior-y: none; }
+
+/* Headings scale slightly on small screens */
+h1 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+h2 { font-size: clamp(1.25rem, 3vw, 1.8rem); }
+
+/* Generic containers */
+main, .container { padding: var(--pad); }
+main { width: min(1100px, 100%); margin: auto; }
+.container { width: min(1100px, 94vw); margin: 24px auto; border-radius: var(--radius); }
+
+/* Header nav wraps on mobile */
+header nav { display: flex; flex-wrap: wrap; gap: 8px 12px; justify-content: center; }
+header nav a { display: inline-block; padding: 6px 8px; line-height: 1.2; }
+
+/* Touch targets */
+button, .btn, input, select, textarea { min-height: 44px; }
+button, .btn { padding: 10px 16px; border-radius: 10px; }
+
+/* Safe-area for notches */
+@supports (padding: max(0px)) {
+  body { padding-left: max(0px, env(safe-area-inset-left)); padding-right: max(0px, env(safe-area-inset-right)); }
+  #overlay { padding-top: max(10px, env(safe-area-inset-top)); }
+}
+
+/* A-Frame AR overlays (index.html, ar-view.html) */
+#overlay { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+#overlay button { font-size: 15px; }
+@media (max-width: 480px) {
+  #overlay { left: 50% !important; top: 10px !important; transform: translateX(-50%); width: calc(100% - 20px); justify-content: center; }
+  #overlay button { flex: 1 1 auto; min-width: 120px; }
+}
+#info { font-size: clamp(12px, 2.5vw, 14px); }
+#navControls button { min-width: 110px; }
+
+/* About page main card */
+main { backdrop-filter: saturate(110%) blur(0.5px); }
+@media (max-width: 768px) {
+  main { padding: clamp(16px, 5vw, 28px) !important; margin: clamp(16px, 5vw, 32px) auto !important; }
+}
+
+/* Contact page adjustments */
+.container .team { row-gap: 20px; }
+@media (max-width: 640px) {
+  .container { width: 95vw !important; padding: clamp(16px, 4vw, 28px) !important; }
+}
+
+/* Plants page layout overrides */
+.weather-box { width: min(92vw, 420px) !important; padding: clamp(14px, 3.5vw, 22px) !important; }
+.weather-box input { width: 100% !important; }
+.plant-list { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important; gap: 16px !important; padding: 16px !important; }
+.plant { width: auto !important; margin: 0 !important; }
+
+/* Typography contrast on image backgrounds */
+header, .weather-box, .plant, .container, main { text-shadow: 0 1px 2px rgba(0,0,0,0.35); }
+
+/* Scrollable nav on very small screens */
+@media (max-width: 360px) {
+  header nav { overflow-x: auto; white-space: nowrap; justify-content: flex-start; }
+}
